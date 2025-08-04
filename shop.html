@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop unique personalized gifts at Terry Esthetics. Browse Stanley cups, jewelry, budgeting tools, fashion accessories, and more.">
+    <meta name="keywords" content="shop, buy gifts, Stanley cups, jewelry, scented candles, budgeting tools, fashion accessories, cameras">
+    <meta name="author" content="Terry Esthetics">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shop - Terry Esthetics">
+    <meta property="og:description" content="Browse our collection of personalized gifts including Stanley cups, jewelry, budgeting tools and fashion accessories.">
+    <meta property="og:image" content="assets/images/shop-og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Shop - Terry Esthetics">
+    <meta property="twitter:description" content="Browse our collection of personalized gifts including Stanley cups, jewelry, budgeting tools and fashion accessories.">
+    <meta property="twitter:image" content="assets/images/shop-twitter-image.jpg">
+
+    <title>Shop - Terry Esthetics</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'beige': '#F5F5DC',
+                        'light-pink': '#FFB6C1',
+                        'mint': '#98FB98',
+                        'soft-gray': '#F8F8F8'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation (same as index.html) -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-lg fixed w-full top-0 z-50 border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-2xl font-bold text-pink-500">Terry Esthetics</a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">Home</a>
+                        <a href="shop.html" class="text-pink-500 hover:text-pink-600 px-3 py-2 font-medium transition-colors">Shop</a>
+                        <a href="about.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">About</a>
+                        <a href="contact.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="cart-icon-nav relative text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="cart-count absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-tiktok text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button type="button" class="mobile-menu-btn text-gray-700 hover:text-pink-500 focus:outline-none focus:text-pink-500">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-menu hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white shadow-lg">
+                <a href="index.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">Home</a>
+                <a href="shop.html" class="text-pink-500 block px-3 py-2 font-medium">Shop</a>
+                <a href="about.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">About</a>
+                <a href="contact.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">Contact</a>
+                <div class="px-3 py-2">
+                    <button onclick="cartManager.showCartModal()" class="text-gray-700 hover:text-pink-500 font-medium">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart (<span class="cart-count-mobile">0</span>)
+                    </button>
+                </div>
+                <div class="flex space-x-4 px-3 py-2">
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-tiktok text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-whatsapp text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 bg-gradient-to-br from-pink-50 to-beige py-20 modern-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center hero-animate">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6 font-['Poppins']">
+                    Our <span class="gradient-text">Shop</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto stagger-item">
+                    Discover our curated collection of personalized gifts that bring joy to every occasion
+                </p>
+            </div>
+        </div>
+        <!-- Floating Background Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-pink-200 rounded-full opacity-50 floating-element" style="animation-delay: -2s;"></div>
+        <div class="absolute bottom-32 right-16 w-16 h-16 bg-purple-200 rounded-full opacity-40 floating-element" style="animation-delay: -4s;"></div>
+        <div class="absolute top-1/2 left-1/4 w-12 h-12 bg-mint rounded-full opacity-30 floating-element" style="animation-delay: -1s;"></div>
+    </section>
+
+    <!-- Filter/Category Navigation -->
+    <section class="py-8 bg-white border-b relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="category-filter-btn active px-6 py-2 rounded-full border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white btn-hover font-medium magnetic-btn glass-effect" data-category="all">All Products</button>
+                <button class="category-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-500 btn-hover font-medium glass-effect" data-category="cups">Cups</button>
+                <button class="category-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-500 btn-hover font-medium glass-effect" data-category="accessories">Accessories</button>
+                <button class="category-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-500 btn-hover font-medium glass-effect" data-category="beauty">Beauty & Lifestyle</button>
+                <button class="category-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-500 btn-hover font-medium glass-effect" data-category="cameras">Cameras</button>
+                <button class="category-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-500 btn-hover font-medium glass-effect" data-category="jewelry">Jewelry</button>
+                <button class="category-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-500 btn-hover font-medium glass-effect" data-category="fashion">Fashion</button>
+                <button class="category-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-500 btn-hover font-medium glass-effect" data-category="budgeting">Budgeting Tools</button>
+                <button class="category-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-500 btn-hover font-medium glass-effect" data-category="travel">Travel</button>
+            </div>
+        </div>
+        <!-- Background decoration -->
+        <div class="absolute top-5 right-10 w-16 h-16 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full opacity-30 floating-element" style="animation-delay: -3s;"></div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-20 bg-soft-gray relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cups Section -->
+            <div id="cups" class="product-category mb-16 section-fade">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-['Poppins']">Cups & Drinkware</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Product Card Template -->
+                    <div class="product-card stagger-item" data-category="cups">
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/500ml-glass-cup.jpg" alt="500ml Glass Cup" class="w-32 h-32 object-cover rounded-lg floating-element">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-blue-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">500ml Glass Cup</h3>
+                            <p class="text-gray-600 text-sm mb-3">Premium borosilicate glass with elegant design</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8 (127)</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover" title="Quick View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More cup products... -->
+                    <div class="product-card stagger-item" data-category="cups">
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <div class="h-48 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/600ml-glass-cup.jpg" alt="600ml Glass Cup" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-green-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">600ml Glass Cup</h3>
+                            <p class="text-gray-600 text-sm mb-3">Large capacity glass tumbler with handle</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.9 (89)</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover" title="Quick View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card stagger-item bestseller" data-category="cups">
+                        <button class="wishlist-btn active" onclick="toggleWishlist(this)">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <div class="h-48 bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/flip-straw-stanley.jpg" alt="Flip Straw Stanley Cup" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -2s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-pink-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Flip Straw Stanley Cup</h3>
+                            <p class="text-gray-600 text-sm mb-3">Iconic Stanley tumbler with flip straw lid</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7 (312)</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover" title="Quick View">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card stagger-item" data-category="cups">
+                        <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/quencher-tumbler.jpg" alt="Quencher Tumbler Stanley" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -3s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-purple-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Quencher Tumbler Stanley</h3>
+                            <p class="text-gray-600 text-sm mb-3">40oz Stanley Quencher H2.0 Flowstate tumbler</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.9</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Tumbler -->
+                    <div class="product-card stagger-item" data-category="cups">
+                        <div class="h-48 bg-gradient-to-br from-teal-100 to-teal-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/tumbler-placeholder.jpg" alt="Classic Tumbler" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -4s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-teal-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Classic Tumbler</h3>
+                            <p class="text-gray-600 text-sm mb-3">Insulated tumbler with secure lid</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.6</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessories Section -->
+            <div id="accessories" class="product-category mb-16 section-fade">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-['Poppins']">Stanley Accessories & Straws</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Stanley Accessory Sets -->
+                    <div class="product-card stagger-item" data-category="accessories">
+                        <div class="h-48 bg-gradient-to-br from-indigo-100 to-indigo-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/stanley-accessory-set.jpg" alt="Stanley Accessory Set" class="w-32 h-32 object-cover rounded-lg floating-element">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-indigo-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Stanley Accessory Set</h3>
+                            <p class="text-gray-600 text-sm mb-3">Complete accessory kit for Stanley tumblers</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.5</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stanley Bags -->
+                    <div class="product-card stagger-item" data-category="accessories">
+                        <div class="h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/stanley-bag.jpg" alt="Stanley Bag" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Stanley Bag</h3>
+                            <p class="text-gray-600 text-sm mb-3">Protective carrying bag for Stanley products</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.3</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Original Stanley Bags -->
+                    <div class="product-card stagger-item" data-category="accessories">
+                        <div class="h-48 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/original-stanley-bag.jpg" alt="Original Stanley Bag" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -2s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-green-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Original Stanley Bag</h3>
+                            <p class="text-gray-600 text-sm mb-3">Authentic Stanley branded carrying bag</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metal Straws -->
+                    <div class="product-card stagger-item" data-category="accessories">
+                        <div class="h-48 bg-gradient-to-br from-silver-100 to-silver-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/metal-straws.jpg" alt="Metal Straws" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -3s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Metal Straws</h3>
+                            <p class="text-gray-600 text-sm mb-3">Durable stainless steel drinking straws</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.6</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stanley Glass Straws -->
+                    <div class="product-card stagger-item" data-category="accessories">
+                        <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/stanley-glass-straws.jpg" alt="Stanley Glass Straws" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -4s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-blue-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Stanley Glass Straws</h3>
+                            <p class="text-gray-600 text-sm mb-3">Premium glass straws for Stanley cups</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plastic Straws -->
+                    <div class="product-card stagger-item" data-category="accessories">
+                        <div class="h-48 bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/plastic-straws.jpg" alt="Plastic Straws" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -5s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-pink-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Plastic Straws</h3>
+                            <p class="text-gray-600 text-sm mb-3">BPA-free reusable plastic straws</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.2</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Straw Cleaners -->
+                    <div class="product-card stagger-item" data-category="accessories">
+                        <div class="h-48 bg-gradient-to-br from-yellow-100 to-yellow-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/straw-cleaners.jpg" alt="Straw Cleaners" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -6s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-yellow-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Straw Cleaners</h3>
+                            <p class="text-gray-600 text-sm mb-3">Essential cleaning brushes for straws</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.4</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Straw Lids -->
+                    <div class="product-card stagger-item" data-category="accessories">
+                        <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/straw-lids.jpg" alt="Straw Lids" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -7s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-purple-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Straw Lids</h3>
+                            <p class="text-gray-600 text-sm mb-3">Replacement lids with straw holes</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.3</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Continue with other categories... -->
+
+            <!-- Beauty & Lifestyle Section -->
+            <div id="beauty" class="product-category mb-16 section-fade">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-['Poppins']">Beauty & Lifestyle</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Scented Candles -->
+                    <div class="product-card stagger-item" data-category="beauty">
+                        <div class="h-48 bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/scented-candles.jpg" alt="Scented Candles" class="w-32 h-32 object-cover rounded-lg floating-element">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-amber-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Scented Candles</h3>
+                            <p class="text-gray-600 text-sm mb-3">Luxury scented candles for relaxation</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lipgloss -->
+                    <div class="product-card stagger-item" data-category="beauty">
+                        <div class="h-48 bg-gradient-to-br from-rose-100 to-rose-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/lipgloss.jpg" alt="Lipgloss" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-rose-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Premium Lipgloss</h3>
+                            <p class="text-gray-600 text-sm mb-3">High-quality lip gloss collection</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.5</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gift Boxes -->
+                    <div class="product-card stagger-item" data-category="beauty">
+                        <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/gift-boxes.jpg" alt="Gift Boxes" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -2s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-purple-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Elegant Gift Boxes</h3>
+                            <p class="text-gray-600 text-sm mb-3">Beautiful packaging for special gifts</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Cameras Section -->
+            <div id="cameras" class="product-category mb-16 section-fade">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-['Poppins']">Cameras & Photography</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Instax Mini 12 Camera -->
+                    <div class="product-card stagger-item" data-category="cameras">
+                        <div class="h-48 bg-gradient-to-br from-cyan-100 to-cyan-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/instax-mini-12.jpg" alt="Instax Mini 12 Camera" class="w-32 h-32 object-cover rounded-lg floating-element">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-cyan-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Instax Mini 12 Camera</h3>
+                            <p class="text-gray-600 text-sm mb-3">Instant camera for capturing memories</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.9</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10 Sheets Films -->
+                    <div class="product-card stagger-item" data-category="cameras">
+                        <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/10-sheets-film.jpg" alt="10 Sheets Film" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-blue-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">10 Sheets Film Pack</h3>
+                            <p class="text-gray-600 text-sm mb-3">Instant film for Instax cameras</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.6</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 20 Sheets Films -->
+                    <div class="product-card stagger-item" data-category="cameras">
+                        <div class="h-48 bg-gradient-to-br from-indigo-100 to-indigo-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/20-sheets-film.jpg" alt="20 Sheets Film" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -2s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-indigo-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">20 Sheets Film Pack</h3>
+                            <p class="text-gray-600 text-sm mb-3">Double pack instant film for more photos</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Jewelry Section -->
+            <div id="jewelry" class="product-category mb-16 section-fade">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-['Poppins']">Jewelry & Accessories</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Jewelry Boxes -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/jewelry-box.jpg" alt="Jewelry Box" class="w-32 h-32 object-cover rounded-lg floating-element">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-pink-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Elegant Jewelry Box</h3>
+                            <p class="text-gray-600 text-sm mb-3">Beautiful storage for precious jewelry</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Silver Necklaces -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/silver-necklace.jpg" alt="Silver Necklace" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Silver Necklace</h3>
+                            <p class="text-gray-600 text-sm mb-3">Sterling silver elegant necklace</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.9</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gold Necklaces -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-yellow-100 to-yellow-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/gold-necklace.jpg" alt="Gold Necklace" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -2s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-yellow-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Gold Necklace</h3>
+                            <p class="text-gray-600 text-sm mb-3">14k gold plated elegant necklace</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Silver Anklets -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/silver-anklet.jpg" alt="Silver Anklet" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -3s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-slate-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Silver Anklet</h3>
+                            <p class="text-gray-600 text-sm mb-3">Delicate sterling silver anklet</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.6</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Continue with more jewelry items in next edit -->
+
+                    <!-- Silver Bracelets -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-gray-100 to-gray-300 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/silver-bracelet.jpg" alt="Silver Bracelet" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -4s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-300 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Silver Bracelet</h3>
+                            <p class="text-gray-600 text-sm mb-3">Sterling silver charm bracelet</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gold Bracelets -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-yellow-100 to-yellow-300 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/gold-bracelet.jpg" alt="Gold Bracelet" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -5s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-yellow-300 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Gold Bracelet</h3>
+                            <p class="text-gray-600 text-sm mb-3">14k gold plated bracelet</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Silver Chunky Bangles -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-slate-100 to-slate-300 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/silver-chunky-bangle.jpg" alt="Silver Chunky Bangle" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -6s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-slate-300 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Silver Chunky Bangle</h3>
+                            <p class="text-gray-600 text-sm mb-3">Bold sterling silver statement bangle</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.6</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gold Chunky Bangles -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-amber-100 to-amber-300 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/gold-chunky-bangle.jpg" alt="Gold Chunky Bangle" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -7s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-amber-300 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Gold Chunky Bangle</h3>
+                            <p class="text-gray-600 text-sm mb-3">Bold gold plated statement bangle</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gold Chunky Rings -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-yellow-200 to-yellow-400 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/gold-chunky-ring.jpg" alt="Gold Chunky Ring" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -8s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-yellow-400 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Gold Chunky Ring</h3>
+                            <p class="text-gray-600 text-sm mb-3">Statement gold plated ring</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.5</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gold Earrings -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/gold-earrings.jpg" alt="Gold Earrings" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -9s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-orange-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Gold Earrings</h3>
+                            <p class="text-gray-600 text-sm mb-3">Elegant gold plated earrings</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Silver Earrings -->
+                    <div class="product-card stagger-item" data-category="jewelry">
+                        <div class="h-48 bg-gradient-to-br from-gray-200 to-gray-400 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/silver-earrings.jpg" alt="Silver Earrings" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -10s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-gray-400 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Silver Earrings</h3>
+                            <p class="text-gray-600 text-sm mb-3">Classic sterling silver earrings</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Fashion Section -->
+            <div id="fashion" class="product-category mb-16 section-fade">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-['Poppins']">Fashion & Accessories</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Fashion Sunglasses -->
+                    <div class="product-card stagger-item" data-category="fashion">
+                        <div class="h-48 bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/fashion-sunglasses.jpg" alt="Fashion Sunglasses" class="w-32 h-32 object-cover rounded-lg floating-element">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-orange-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Fashion Sunglasses</h3>
+                            <p class="text-gray-600 text-sm mb-3">Trendy UV protection sunglasses</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.5</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photochromic Glasses -->
+                    <div class="product-card stagger-item" data-category="fashion">
+                        <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/photochromic-glasses.jpg" alt="Photochromic Glasses" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-purple-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Photochromic Glasses</h3>
+                            <p class="text-gray-600 text-sm mb-3">Smart adaptive lens technology</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Studs -->
+                    <div class="product-card stagger-item" data-category="fashion">
+                        <div class="h-48 bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/fashion-studs.jpg" alt="Fashion Studs" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -2s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-pink-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Fashion Studs</h3>
+                            <p class="text-gray-600 text-sm mb-3">Stylish stud earrings collection</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.6</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scrunchies -->
+                    <div class="product-card stagger-item" data-category="fashion">
+                        <div class="h-48 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/scrunchies.jpg" alt="Scrunchies" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -3s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-green-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Premium Scrunchies</h3>
+                            <p class="text-gray-600 text-sm mb-3">Soft silk and satin hair scrunchies</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hair Clips -->
+                    <div class="product-card stagger-item" data-category="fashion">
+                        <div class="h-48 bg-gradient-to-br from-teal-100 to-teal-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/hair-clips.jpg" alt="Hair Clips" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -4s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-teal-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Designer Hair Clips</h3>
+                            <p class="text-gray-600 text-sm mb-3">Elegant hair clips and barrettes</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.5</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Budgeting Tools Section -->
+            <div id="budgeting" class="product-category mb-16 section-fade">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-['Poppins']">Budgeting & Planning Tools</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Weekly Planners -->
+                    <div class="product-card stagger-item" data-category="budgeting">
+                        <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/weekly-planner.jpg" alt="Weekly Planner" class="w-32 h-32 object-cover rounded-lg floating-element">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-blue-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Weekly Planner</h3>
+                            <p class="text-gray-600 text-sm mb-3">Organize your week with style</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 30 Envelopes Saving Challenge -->
+                    <div class="product-card stagger-item" data-category="budgeting">
+                        <div class="h-48 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/30-envelopes-challenge.jpg" alt="30 Envelopes Saving Challenge" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-green-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">30 Envelopes Challenge</h3>
+                            <p class="text-gray-600 text-sm mb-3">Monthly savings challenge kit</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.9</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 100 Envelopes Saving Challenge -->
+                    <div class="product-card stagger-item" data-category="budgeting">
+                        <div class="h-48 bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/100-envelopes-challenge.jpg" alt="100 Envelopes Saving Challenge" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -2s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-emerald-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">100 Envelopes Challenge</h3>
+                            <p class="text-gray-600 text-sm mb-3">Complete year-long savings challenge</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.9</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Budget Binders -->
+                    <div class="product-card stagger-item" data-category="budgeting">
+                        <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/budget-binder.jpg" alt="Budget Binder" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -3s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-purple-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Budget Binder</h3>
+                            <p class="text-gray-600 text-sm mb-3">Complete financial planning binder</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.7</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Travel Section -->
+            <div id="travel" class="product-category mb-16 section-fade">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-['Poppins']">Travel Essentials</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Passport Covers -->
+                    <div class="product-card stagger-item" data-category="travel">
+                        <div class="h-48 bg-gradient-to-br from-navy-100 to-navy-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/passport-cover.jpg" alt="Passport Cover" class="w-32 h-32 object-cover rounded-lg floating-element">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-blue-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Leather Passport Cover</h3>
+                            <p class="text-gray-600 text-sm mb-3">Premium leather passport protection</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.6</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stanley Lunch Bags -->
+                    <div class="product-card stagger-item" data-category="travel">
+                        <div class="h-48 bg-gradient-to-br from-forest-100 to-forest-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="assets/images/stanley-lunch-bag.jpg" alt="Stanley Lunch Bag" class="w-32 h-32 object-cover rounded-lg floating-element" style="animation-delay: -1s;">
+                            <div class="absolute inset-0 bg-gradient-to-br from-transparent to-green-200 opacity-50"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2 font-['Poppins']">Stanley Lunch Bag</h3>
+                            <p class="text-gray-600 text-sm mb-3">Insulated lunch bag for on-the-go</p>
+                            <div class="flex justify-end items-center mb-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <span class="ml-1 text-gray-600 text-sm">4.8</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addToCart(this)" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-lg text-sm font-medium magnetic-btn">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                                </button>
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg text-sm btn-hover">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- Background decorations -->
+        <div class="absolute bottom-10 left-10 w-24 h-24 bg-gradient-to-br from-pink-200 to-purple-200 rounded-full opacity-20 floating-element" style="animation-delay: -5s;"></div>
+        <div class="absolute top-1/3 right-20 w-16 h-16 bg-gradient-to-br from-mint to-green-200 rounded-full opacity-25 floating-element" style="animation-delay: -6s;"></div>
+        <div class="absolute top-20 right-1/4 w-20 h-20 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-15 floating-element" style="animation-delay: -4s;"></div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-pink-400 mb-4">Terry Esthetics</h3>
+                    <p class="text-gray-300 mb-4">Personalized Perfection, Always</p>
+                    <p class="text-gray-400 text-sm">Creating memorable moments through thoughtfully curated and personalized gifts.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-envelope mr-2"></i>terrysestheticszw@gmail.com</p>
+                        <p><i class="fas fa-phone mr-2"></i>+263 71 976 9632</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Shop 42, 78 East Road Mall, Belgravia, Harare, Zimbabwe</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Stay Updated</h4>
+                    <form class="newsletter-form space-y-2">
+                        <input type="email" placeholder="Your email" class="w-full px-3 py-2 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+                        <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-2 rounded-lg transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">&copy; 2024 Terry Esthetics. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-tiktok text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html> 

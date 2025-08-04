@@ -1,0 +1,128 @@
+PLACEHOLDER IMAGES - Terry Esthetics Website
+
+This folder contains placeholder image files that need to be replaced with actual images.
+
+REQUIRED IMAGES:
+
+🏠 HOMEPAGE:
+- logo-placeholder.jpg (200x200px) - Company logo
+- stanley-cups-placeholder.jpg (300x300px) - Stanley cups category
+- jewelry-placeholder.jpg (300x300px) - Jewelry category  
+- budgeting-placeholder.jpg (300x300px) - Budgeting tools category
+- fashion-placeholder.jpg (300x300px) - Fashion category
+
+🛍️ SHOP PAGE PRODUCTS:
+- 500ml-glass-cup.jpg (400x400px) - 500ml glass cup product
+- 600ml-glass-cup.jpg (400x400px) - 600ml glass cup product  
+- flip-straw-stanley.jpg (400x400px) - Stanley flip straw cup
+- quencher-tumbler.jpg (400x400px) - Stanley quencher tumbler
+(Add more product images as needed)
+
+ℹ️ ABOUT PAGE:
+- about-story-placeholder.jpg (600x400px) - Company story image
+- team-member-1.jpg (300x300px) - Terry Johnson photo
+- team-member-2.jpg (300x300px) - Sarah Chen photo  
+- team-member-3.jpg (300x300px) - Michael Rodriguez photo
+
+📱 SOCIAL MEDIA:
+- og-image.jpg (1200x630px) - Open Graph image for Facebook
+- twitter-image.jpg (1200x600px) - Twitter Card image
+
+IMAGE REQUIREMENTS:
+- Format: JPG or PNG (WebP recommended for performance)
+- Quality: High resolution, optimized for web
+- Style: Consistent with brand aesthetic (modern, feminine, clean)
+- Background: White or transparent for product images
+
+RECOMMENDED TOOLS:
+- Canva.com - For creating branded graphics
+- TinyPNG.com - For optimizing image sizes
+- Unsplash.com - For stock photos (if needed)
+
+To replace images:
+1. Save your new image with the exact same filename
+2. Replace the placeholder file in this folder  
+3. Ensure dimensions match the requirements above
+4. Test the website to verify images display correctly 
+
+IMAGE PLACEHOLDER REQUIREMENTS FOR TERRY ESTHETICS WEBSITE
+
+Replace these placeholder images with actual product photos:
+
+CUPS & DRINKWARE:
+- 500ml-glass-cup.jpg (500ml glass cup with elegant design)
+- 600ml-glass-cup.jpg (600ml glass tumbler with handle)
+- flip-straw-stanley.jpg (Stanley tumbler with flip straw lid)
+- quencher-tumbler.jpg (40oz Stanley Quencher H2.0 Flowstate tumbler)
+- tumbler-placeholder.jpg (Classic insulated tumbler)
+
+STANLEY ACCESSORIES & STRAWS:
+- stanley-accessory-set.jpg (Complete Stanley accessory kit)
+- stanley-bag.jpg (Protective carrying bag for Stanley products)
+- original-stanley-bag.jpg (Authentic Stanley branded carrying bag)
+- metal-straws.jpg (Stainless steel drinking straws)
+- stanley-glass-straws.jpg (Premium glass straws for Stanley cups)
+- plastic-straws.jpg (BPA-free reusable plastic straws)
+- straw-cleaners.jpg (Essential cleaning brushes for straws)
+- straw-lids.jpg (Replacement lids with straw holes)
+
+BEAUTY & LIFESTYLE:
+- scented-candles.jpg (Luxury scented candles for relaxation)
+- lipgloss.jpg (High-quality lip gloss collection)
+- gift-boxes.jpg (Beautiful packaging for special gifts)
+
+CAMERAS & PHOTOGRAPHY:
+- instax-mini-12.jpg (Instax Mini 12 instant camera)
+- 10-sheets-film.jpg (10-sheet instant film pack)
+- 20-sheets-film.jpg (20-sheet instant film pack)
+
+JEWELRY & ACCESSORIES:
+- jewelry-box.jpg (Beautiful storage for precious jewelry)
+- silver-necklace.jpg (Sterling silver elegant necklace)
+- gold-necklace.jpg (14k gold plated elegant necklace)
+- silver-anklet.jpg (Delicate sterling silver anklet)
+- silver-bracelet.jpg (Sterling silver charm bracelet)
+- gold-bracelet.jpg (14k gold plated bracelet)
+- silver-chunky-bangle.jpg (Bold sterling silver statement bangle)
+- gold-chunky-bangle.jpg (Bold gold plated statement bangle)
+- gold-chunky-ring.jpg (Statement gold plated ring)
+- gold-earrings.jpg (Elegant gold plated earrings)
+- silver-earrings.jpg (Classic sterling silver earrings)
+
+FASHION & ACCESSORIES:
+- fashion-sunglasses.jpg (Trendy UV protection sunglasses)
+- photochromic-glasses.jpg (Smart adaptive lens technology glasses)
+- fashion-studs.jpg (Stylish stud earrings collection)
+- scrunchies.jpg (Soft silk and satin hair scrunchies)
+- hair-clips.jpg (Elegant hair clips and barrettes)
+
+BUDGETING & PLANNING TOOLS:
+- weekly-planner.jpg (Stylish weekly planning organizer)
+- 30-envelopes-challenge.jpg (Monthly savings challenge kit)
+- 100-envelopes-challenge.jpg (Complete year-long savings challenge)
+- budget-binder.jpg (Complete financial planning binder)
+
+TRAVEL ESSENTIALS:
+- passport-cover.jpg (Premium leather passport protection)
+- stanley-lunch-bag.jpg (Insulated lunch bag for on-the-go)
+
+EXISTING IMAGES TO KEEP:
+- about-story-placeholder.jpg
+- budgeting-placeholder.jpg  
+- fashion-placeholder.jpg
+- jewelry-placeholder.jpg
+- logo-placeholder.jpg
+- og-image.jpg
+- stanley-cups-placeholder.jpg
+- team-member-1.jpg
+- team-member-2.jpg
+- team-member-3.jpg
+- twitter-image.jpg
+
+RECOMMENDED IMAGE SPECIFICATIONS:
+- Format: JPG or PNG
+- Size: 400x400px minimum for product images
+- Quality: High resolution for clear display
+- Background: Clean, professional product photography
+- Lighting: Well-lit, consistent across all products
+- Style: Maintain consistent aesthetic matching Terry Esthetics brand 

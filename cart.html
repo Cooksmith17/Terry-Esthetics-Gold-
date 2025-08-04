@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your shopping cart at Terry Esthetics. Review your items and submit your inquiry.">
+    <meta name="keywords" content="cart, shopping cart, Terry Esthetics, inquiry, request quote">
+    <meta name="author" content="Terry Esthetics">
+    
+    <title>Shopping Cart - Terry Esthetics</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'beige': '#F5F5DC',
+                        'light-pink': '#FFB6C1',
+                        'mint': '#98FB98',
+                        'soft-gray': '#F8F8F8'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+    
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-lg fixed w-full top-0 z-50 border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-2xl font-bold text-pink-500">Terry Esthetics</a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">Home</a>
+                        <a href="shop.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">Shop</a>
+                        <a href="about.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">About</a>
+                        <a href="contact.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="cart.html" class="cart-icon-nav relative text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="cart-count absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-tiktok text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button type="button" class="mobile-menu-btn text-gray-700 hover:text-pink-500 focus:outline-none focus:text-pink-500">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-menu hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white shadow-lg">
+                <a href="index.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">Home</a>
+                <a href="shop.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">Shop</a>
+                <a href="about.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">About</a>
+                <a href="contact.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">Contact</a>
+                <a href="cart.html" class="text-pink-500 block px-3 py-2 font-medium">
+                    <i class="fas fa-shopping-cart mr-2"></i>Cart (<span class="cart-count-mobile">0</span>)
+                </a>
+                <div class="flex space-x-4 px-3 py-2">
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-tiktok text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-whatsapp text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 bg-gradient-to-br from-pink-50 to-beige py-20 modern-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center hero-animate">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6 font-['Poppins']">
+                    Shopping <span class="gradient-text">Cart</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto stagger-item">
+                    Review your selected items and submit your inquiry
+                </p>
+            </div>
+        </div>
+        <!-- Floating Background Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-pink-200 rounded-full opacity-50 floating-element" style="animation-delay: -2s;"></div>
+        <div class="absolute bottom-32 right-16 w-16 h-16 bg-purple-200 rounded-full opacity-40 floating-element" style="animation-delay: -4s;"></div>
+        <div class="absolute top-1/2 left-1/4 w-12 h-12 bg-mint rounded-full opacity-30 floating-element" style="animation-delay: -1s;"></div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Empty Cart State -->
+            <div id="empty-cart" class="text-center py-20 section-fade hidden">
+                <div class="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-8">
+                    <i class="fas fa-shopping-cart text-gray-400 text-4xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 font-['Poppins']">Your cart is empty</h2>
+                <p class="text-gray-600 mb-8 max-w-md mx-auto">
+                    Looks like you haven't added any items to your cart yet. Start exploring our collections!
+                </p>
+                <a href="shop.html" class="bg-pink-500 hover:bg-pink-600 text-white px-8 py-4 rounded-full text-lg font-semibold magnetic-btn pulse-on-hover shadow-lg">
+                    <i class="fas fa-shopping-bag mr-2"></i>Start Shopping
+                </a>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Items List -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 font-['Poppins']">Your Items</h2>
+                        <button onclick="clearCart()" class="text-red-500 hover:text-red-600 font-medium btn-hover">
+                            <i class="fas fa-trash mr-2"></i>Clear Cart
+                        </button>
+                    </div>
+                    <div id="cart-items" class="space-y-4">
+                        <!-- Cart items will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Inquiry Form -->
+                <div class="lg:col-span-1">
+                    <div class="glass-effect rounded-2xl p-6 shadow-lg sticky top-24">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 font-['Poppins']">Submit Your Inquiry</h3>
+                        
+                        <form id="cart-inquiry-form" class="space-y-4">
+                            <div>
+                                <label for="customer-name" class="block text-sm font-medium text-gray-700 mb-2">Your Name *</label>
+                                <input type="text" id="customer-name" name="customer_name" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="customer-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" id="customer-email" name="customer_email" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="customer-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" id="customer-phone" name="customer_phone" class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label for="special-requests" class="block text-sm font-medium text-gray-700 mb-2">Special Requests</label>
+                                <textarea id="special-requests" name="special_requests" rows="3" class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pink-500 focus:border-transparent resize-none" placeholder="Any customization or special requirements..."></textarea>
+                            </div>
+                            
+                            <div class="border-t pt-4 mt-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-600">Total Items:</span>
+                                    <span class="font-semibold" id="total-items">0</span>
+                                </div>
+                                <div class="text-sm text-gray-500 mb-4">
+                                    Pricing and availability will be provided via email response
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 px-6 rounded-lg font-semibold magnetic-btn pulse-on-hover shadow-lg">
+                                <i class="fas fa-paper-plane mr-2"></i>Submit Inquiry
+                            </button>
+                        </form>
+                        
+                        <!-- Success/Error Messages -->
+                        <div id="inquiry-messages" class="mt-4"></div>
+                        
+                        <div class="mt-6 text-center">
+                            <a href="shop.html" class="text-pink-500 hover:text-pink-600 font-medium btn-hover">
+                                <i class="fas fa-arrow-left mr-2"></i>Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-pink-400 mb-4">Terry Esthetics</h3>
+                    <p class="text-gray-300 mb-4">Personalized Perfection, Always</p>
+                    <p class="text-gray-400 text-sm">Creating memorable moments through thoughtfully curated and personalized gifts.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-envelope mr-2"></i>terrysestheticszw@gmail.com</p>
+                        <p><i class="fas fa-phone mr-2"></i>+263 71 976 9632</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Shop 42, 78 East Road Mall, Belgravia, Harare, Zimbabwe</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Stay Updated</h4>
+                    <form class="newsletter-form space-y-2">
+                        <input type="email" placeholder="Your email" class="w-full px-3 py-2 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+                        <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-2 rounded-lg transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">&copy; 2024 Terry Esthetics. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-tiktok text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html> 

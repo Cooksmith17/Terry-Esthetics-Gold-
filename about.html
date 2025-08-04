@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about Terry Esthetics' mission to provide personalized perfection. Discover our story, values, and commitment to quality gifts.">
+    <meta name="keywords" content="about us, Terry Esthetics story, mission, vision, values, personalized gifts">
+    <meta name="author" content="Terry Esthetics">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About Us - Terry Esthetics">
+    <meta property="og:description" content="Learn about Terry Esthetics' mission to provide personalized perfection and our commitment to quality gifts.">
+    <meta property="og:image" content="assets/images/about-og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="About Us - Terry Esthetics">
+    <meta property="twitter:description" content="Learn about Terry Esthetics' mission to provide personalized perfection and our commitment to quality gifts.">
+    <meta property="twitter:image" content="assets/images/about-twitter-image.jpg">
+
+    <title>About Us - Terry Esthetics</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'beige': '#F5F5DC',
+                        'light-pink': '#FFB6C1',
+                        'mint': '#98FB98',
+                        'soft-gray': '#F8F8F8'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-lg fixed w-full top-0 z-50 border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="text-2xl font-bold text-pink-500">Terry Esthetics</a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">Home</a>
+                        <a href="shop.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">Shop</a>
+                        <a href="about.html" class="text-pink-500 hover:text-pink-600 px-3 py-2 font-medium transition-colors">About</a>
+                        <a href="contact.html" class="text-gray-700 hover:text-pink-500 px-3 py-2 font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="cart-icon-nav relative text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="cart-count absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-tiktok text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500 transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button type="button" class="mobile-menu-btn text-gray-700 hover:text-pink-500 focus:outline-none focus:text-pink-500">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-menu hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white shadow-lg">
+                <a href="index.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">Home</a>
+                <a href="shop.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">Shop</a>
+                <a href="about.html" class="text-pink-500 block px-3 py-2 font-medium">About</a>
+                <a href="contact.html" class="text-gray-700 hover:text-pink-500 block px-3 py-2 font-medium">Contact</a>
+                <div class="px-3 py-2">
+                    <button onclick="cartManager.showCartModal()" class="text-gray-700 hover:text-pink-500 font-medium">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart (<span class="cart-count-mobile">0</span>)
+                    </button>
+                </div>
+                <div class="flex space-x-4 px-3 py-2">
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-tiktok text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-700 hover:text-pink-500"><i class="fab fa-whatsapp text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 bg-gradient-to-br from-pink-50 to-beige py-20 modern-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center hero-animate">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6 font-['Poppins']">
+                    About <span class="gradient-text">Terry Esthetics</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto stagger-item">
+                    We believe that every gift should tell a story and every moment deserves to be made special through thoughtful, personalized touches.
+                </p>
+            </div>
+        </div>
+        <!-- Floating Background Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-pink-200 rounded-full opacity-50 floating-element" style="animation-delay: -2s;"></div>
+        <div class="absolute bottom-32 right-16 w-16 h-16 bg-purple-200 rounded-full opacity-40 floating-element" style="animation-delay: -4s;"></div>
+        <div class="absolute top-1/2 left-1/4 w-12 h-12 bg-mint rounded-full opacity-30 floating-element" style="animation-delay: -1s;"></div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center section-fade">
+                <div class="stagger-item">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 font-['Poppins']">Our Story</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Terry Esthetics began with a simple belief: that the perfect gift should be as unique as the person receiving it. Founded with passion for quality and personalization, we've built our reputation on delivering products that create lasting memories.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        From our carefully curated Stanley cup collection to our elegant jewelry pieces, every item in our store is selected with the utmost attention to quality, style, and the potential for personalization.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        We understand that gift-giving is an art form, and we're here to help you master it with products that speak to the heart and soul of your loved ones.
+                    </p>
+                </div>
+                <div class="text-center stagger-item">
+                    <img src="assets/images/about-story-placeholder.jpg" alt="Terry Esthetics Story" class="w-full max-w-md mx-auto rounded-2xl shadow-lg glass-effect floating-element">
+                </div>
+            </div>
+        </div>
+        <!-- Background decoration -->
+        <div class="absolute top-10 right-10 w-32 h-32 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full opacity-30 floating-element" style="animation-delay: -5s;"></div>
+    </section>
+
+    <!-- Mission, Vision, Values -->
+    <section class="py-20 bg-soft-gray relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 font-['Poppins']">Our Foundation</h2>
+                <p class="text-xl text-gray-600">The principles that guide everything we do</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Mission -->
+                <div class="glass-effect rounded-2xl p-8 shadow-lg text-center stagger-item group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-6 floating-element group-hover:scale-110 transition-all duration-300">
+                        <i class="fas fa-bullseye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 font-['Poppins']">Our Mission</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        To provide exceptional personalized gifts that create meaningful connections and lasting memories. We strive to make every customer interaction a delightful experience through quality products and personalized service.
+                    </p>
+                </div>
+
+                <!-- Vision -->
+                <div class="glass-effect rounded-2xl p-8 shadow-lg text-center stagger-item group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-mint to-green-400 rounded-full flex items-center justify-center mx-auto mb-6 floating-element group-hover:scale-110 transition-all duration-300" style="animation-delay: -2s;">
+                        <i class="fas fa-eye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 font-['Poppins']">Our Vision</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        To become the premier destination for personalized gifts, known for our commitment to quality, creativity, and customer satisfaction. We envision a world where every gift tells a unique story.
+                    </p>
+                </div>
+
+                <!-- Values -->
+                <div class="glass-effect rounded-2xl p-8 shadow-lg text-center stagger-item group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-6 floating-element group-hover:scale-110 transition-all duration-300" style="animation-delay: -4s;">
+                        <i class="fas fa-heart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 font-['Poppins']">Our Values</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Quality, personalization, customer care, and integrity. We believe in treating every customer like family and ensuring that every product meets our high standards of excellence.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Background decorations -->
+        <div class="absolute bottom-10 left-10 w-24 h-24 bg-gradient-to-br from-pink-200 to-purple-200 rounded-full opacity-20 floating-element" style="animation-delay: -3s;"></div>
+        <div class="absolute top-1/3 right-20 w-16 h-16 bg-gradient-to-br from-mint to-green-200 rounded-full opacity-25 floating-element" style="animation-delay: -6s;"></div>
+    </section>
+
+    <!-- Motto Section -->
+    <section class="py-20 bg-gradient-to-r from-pink-500 to-purple-600 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 font-['Poppins'] gradient-text hero-animate">
+                Personalized Perfection, Always
+            </h2>
+            <p class="text-xl md:text-2xl font-light mb-8 max-w-3xl mx-auto stagger-item">
+                This isn't just our motto – it's our promise to you. Every product, every service, every interaction is designed to deliver the perfect personalized experience.
+            </p>
+            <a href="shop.html" class="inline-block bg-white text-pink-500 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 shadow-lg magnetic-btn pulse-on-hover stagger-item">
+                Experience the Difference
+            </a>
+        </div>
+        <!-- Floating background elements -->
+        <div class="absolute top-20 left-20 w-16 h-16 bg-white rounded-full opacity-10 floating-element"></div>
+        <div class="absolute bottom-20 right-20 w-12 h-12 bg-white rounded-full opacity-15 floating-element" style="animation-delay: -3s;"></div>
+        <div class="absolute top-1/2 left-10 w-8 h-8 bg-white rounded-full opacity-20 floating-element" style="animation-delay: -1s;"></div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 font-['Poppins']">Meet Our Team</h2>
+                <p class="text-xl text-gray-600">The passionate people behind Terry Esthetics</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center stagger-item">
+                    <img src="assets/images/team-member-1.jpg" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg glass-effect floating-element">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2 font-['Poppins']">Terry Johnson</h3>
+                    <p class="gradient-text mb-2 font-semibold">Founder & CEO</p>
+                    <p class="text-gray-600 text-sm">Passionate about creating meaningful gift experiences</p>
+                </div>
+                
+                <div class="text-center stagger-item">
+                    <img src="assets/images/team-member-2.jpg" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg glass-effect floating-element" style="animation-delay: -1s;">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2 font-['Poppins']">Sarah Chen</h3>
+                    <p class="gradient-text mb-2 font-semibold">Product Curator</p>
+                    <p class="text-gray-600 text-sm">Expert in finding the perfect products for personalization</p>
+                </div>
+                
+                <div class="text-center stagger-item">
+                    <img src="assets/images/team-member-3.jpg" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg glass-effect floating-element" style="animation-delay: -2s;">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2 font-['Poppins']">Michael Rodriguez</h3>
+                    <p class="gradient-text mb-2 font-semibold">Customer Experience Manager</p>
+                    <p class="text-gray-600 text-sm">Ensuring every customer feels valued and appreciated</p>
+                </div>
+            </div>
+        </div>
+        <!-- Background decoration -->
+        <div class="absolute bottom-10 right-10 w-28 h-28 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full opacity-25 floating-element" style="animation-delay: -4s;"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-pink-400 mb-4">Terry Esthetics</h3>
+                    <p class="text-gray-300 mb-4">Personalized Perfection, Always</p>
+                    <p class="text-gray-400 text-sm">Creating memorable moments through thoughtfully curated and personalized gifts.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-envelope mr-2"></i>terrysestheticszw@gmail.com</p>
+                        <p><i class="fas fa-phone mr-2"></i>+263 71 976 9632</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Shop 42, 78 East Road Mall, Belgravia, Harare, Zimbabwe</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Stay Updated</h4>
+                    <form class="newsletter-form space-y-2">
+                        <input type="email" placeholder="Your email" class="w-full px-3 py-2 bg-gray-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" required>
+                        <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-2 rounded-lg transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">&copy; 2021 Terry Esthetics. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-tiktok text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html> 
